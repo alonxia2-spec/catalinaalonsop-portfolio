@@ -93,14 +93,17 @@
   footer a{border-bottom:1px solid var(--line);}
 
   @media(max-width:860px){
-    .layout{grid-template-columns:1fr;}
+    .layout{grid-template-columns:130px 1fr;}
     .sidebar{
-      position:static;height:auto;
-      padding:24px 20px;border-bottom:1px solid var(--line);
+      padding:20px 12px;
     }
-    .sidebar-top{display:block;}
+    .sidebar .brand{font-size:12px;margin-bottom:24px;}
+    .sidebar nav{gap:16px;margin-bottom:28px;}
+    .sidebar nav button{font-size:12px;}
+    .sidebar .bio p, .sidebar .bio .sign{font-size:11px;}
+    .sidebar .meta{font-size:10px;}
 
-    main{padding:24px 20px 80px;}
+    main{padding:20px 16px 60px;}
     .row,.expo-row{grid-template-columns:1fr;gap:12px;}
     .row .photos{gap:24px;}
     .thumb img{max-width:100%;}
