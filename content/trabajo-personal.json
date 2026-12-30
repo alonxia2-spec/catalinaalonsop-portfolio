@@ -2,8 +2,24 @@
   "items": [
     {
       "size": "normal",
-      "image": "/img/uploads/postal01.jpg",
+      "image": "/img/uploads/eido.catalinaalonso7.jpg",
       "caption": "eido"
+    },
+    {
+      "size": "normal",
+      "image": "/img/uploads/eido05.jpg"
+    },
+    {
+      "size": "normal",
+      "image": "/img/uploads/eido.catalinaalonso10.jpg"
+    },
+    {
+      "size": "normal",
+      "image": "/img/uploads/abrente.catalinaalonso.nº-de-secuencia-39-3.jpg"
+    },
+    {
+      "size": "normal",
+      "image": "/img/uploads/abrente.catalinaalonso.nº-de-secuencia-39-5.jpg"
     }
   ]
 }
