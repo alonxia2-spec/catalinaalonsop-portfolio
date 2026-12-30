@@ -16,49 +16,63 @@
     --accent:#b5872e;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
   body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;font-weight:300;font-size:13px;-webkit-font-smoothing:antialiased;}
   a{color:inherit;text-decoration:none;}
   button{font-family:inherit;font-size:inherit;font-weight:inherit;cursor:pointer;background:none;border:none;color:inherit;padding:0;text-align:left;}
 
-  .layout{display:grid;grid-template-columns:200px 1fr;max-width:1400px;margin:0 auto;}
+  .layout{display:grid;grid-template-columns:220px 1fr;max-width:1400px;margin:0 auto;min-height:100vh;}
 
-  /* Sidebar fija */
-  .sidebar{position:sticky;top:0;align-self:start;height:100vh;padding:40px 24px;display:flex;flex-direction:column;}
-  .sidebar .brand{font-size:13px;margin-bottom:28px;}
+  /* Sidebar fija: menú + biografía siempre visibles */
+  .sidebar{position:sticky;top:0;align-self:start;height:100vh;padding:40px 24px;display:flex;flex-direction:column;overflow-y:auto;}
+  .sidebar .brand{font-size:14px;margin-bottom:40px;}
   .sidebar .brand:hover{color:var(--accent);}
-  .sidebar nav{display:flex;flex-direction:column;gap:4px;}
-  .sidebar nav button, .sidebar nav a{padding:2px 0;color:var(--ink-soft);}
-  .sidebar nav button:hover, .sidebar nav a:hover{color:var(--ink);}
+
+  .sidebar nav{display:flex;flex-direction:column;gap:22px;margin-bottom:48px;}
+  .sidebar nav button{padding:2px 0;color:var(--ink-soft);font-size:14px;letter-spacing:0.01em;}
+  .sidebar nav button:hover{color:var(--ink);}
   .sidebar nav button.active{color:var(--accent);}
+
+  .sidebar .bio{padding-top:24px;border-top:1px solid var(--line);}
+  .sidebar .bio .ph-bio{width:100%;aspect-ratio:3/4;background:#f6f6f4;overflow:hidden;margin-bottom:16px;}
+  .sidebar .bio .ph-bio img{width:100%;height:100%;object-fit:cover;}
+  .sidebar .bio p{color:var(--ink-soft);line-height:1.65;margin-bottom:10px;white-space:pre-line;font-size:12px;}
+  .sidebar .bio .sign{font-style:italic;color:var(--ink-soft);margin-top:4px;font-size:12px;}
+
   .sidebar .meta{margin-top:auto;padding-top:24px;color:var(--ink-soft);font-size:11px;line-height:1.7;}
 
   .menu-toggle{display:none;}
 
-  /* Contenido principal: filas de \u00edndice */
-  main{padding:40px 32px 120px;min-width:0;}
-  .intro{max-width:60ch;margin-bottom:56px;}
+  /* Contenido principal: una sola secci\u00f3n visible a la vez */
+  main{padding:40px 32px 100px;min-width:0;}
+
+  .view{display:none;}
+  .view.open{display:block;}
+
+  #home{display:block;}
+  #home.hidden{display:none;}
+  .intro{max-width:60ch;}
   .intro p{color:var(--ink-soft);line-height:1.7;font-size:13px;}
 
-  .section-title{font-size:13px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.04em;margin:64px 0 20px;padding-top:24px;border-top:1px solid var(--line);}
-  .section-title:first-of-type{margin-top:0;padding-top:0;border-top:none;}
+  .view-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px;}
+  .view-head h2{font-size:15px;font-weight:400;text-transform:uppercase;letter-spacing:0.04em;}
+  .view-head .back{color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:2px;font-size:12px;}
+  .view-head .back:hover{color:var(--ink);border-color:var(--ink);}
 
   .row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line);align-items:start;}
   .row:first-of-type{border-top:none;}
   .row .caption{color:var(--ink-soft);line-height:1.6;padding-top:4px;}
   .row .photos{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;}
   .thumb{position:relative;}
-  .thumb img{display:block;max-width:230px;max-height:300px;width:auto;height:auto;object-fit:contain;background:#f6f6f4;}
-  .thumb .ph{width:230px;height:160px;background:#f6f6f4;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:11px;text-align:center;padding:16px;cursor:default;}
-  .thumb img{cursor:zoom-in;}
+  .thumb img{display:block;max-width:230px;max-height:300px;width:auto;height:auto;object-fit:contain;background:#f6f6f4;cursor:zoom-in;}
+  .thumb .ph{width:230px;height:160px;background:#f6f6f4;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:11px;text-align:center;padding:16px;}
   .idx{
     position:absolute;left:-18px;bottom:6px;
     writing-mode:vertical-rl;transform:rotate(180deg);
     font-size:10px;letter-spacing:0.04em;color:var(--ink-soft);
   }
 
-  /* Exposiciones: fila texto + foto peque\u00f1a */
-  .expo-row{display:grid;grid-template-columns:220px 140px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line);align-items:start;}
+  /* Exposiciones */
+  .expo-row{display:grid;grid-template-columns:140px 140px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line);align-items:start;}
   .expo-row:first-of-type{border-top:none;}
   .expo-row .dates{color:var(--ink-soft);}
   .expo-row .ph-small{width:120px;height:150px;background:#f6f6f4;overflow:hidden;}
@@ -67,15 +81,7 @@
   .expo-row .info .place{font-style:italic;color:var(--ink-soft);margin-bottom:8px;}
   .expo-row .info p{color:var(--ink-soft);line-height:1.6;max-width:60ch;}
 
-  /* Biograf\u00eda */
-  .bio-row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:18px 0;}
-  .bio-row .ph-bio{width:200px;height:250px;background:#f6f6f4;overflow:hidden;}
-  .bio-row .ph-bio img{width:100%;height:100%;object-fit:cover;}
-  .bio-row .text p{color:var(--ink-soft);line-height:1.75;margin-bottom:14px;white-space:pre-line;max-width:62ch;}
-  .bio-row .sign{margin-top:12px;font-style:italic;color:var(--ink-soft);}
-
   /* Contacto */
-  #contacto{padding:18px 0 40px;}
   .contact-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
   .contact-links{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
   .contact-links a{border-bottom:1px solid var(--line);padding-bottom:10px;display:flex;justify-content:space-between;color:var(--ink-soft);}
@@ -98,16 +104,16 @@
     .layout{grid-template-columns:1fr;}
     .sidebar{
       position:sticky;top:0;height:auto;z-index:50;
-      display:flex;flex-direction:row;align-items:center;justify-content:space-between;
-      padding:16px 20px;background:var(--paper);border-bottom:1px solid var(--line);
+      display:block;padding:16px 20px;background:var(--paper);border-bottom:1px solid var(--line);
     }
+    .sidebar-top{display:flex;align-items:center;justify-content:space-between;}
     .sidebar nav{
-      display:none;flex-direction:column;position:fixed;top:52px;left:0;right:0;
-      background:var(--paper);border-bottom:1px solid var(--line);padding:8px 20px 16px;
-      max-height:70vh;overflow:auto;
+      display:none;flex-direction:column;gap:16px;
+      padding:16px 0 8px;
     }
     .sidebar nav.open{display:flex;}
-    .sidebar .meta{display:none;}
+    .sidebar .bio, .sidebar .meta{display:none;}
+    .sidebar .bio.open, .sidebar .meta.open{display:block;}
     .menu-toggle{display:block;width:22px;height:16px;position:relative;}
     .menu-toggle span{position:absolute;left:0;right:0;height:2px;background:var(--ink);transition:transform .2s,opacity .2s;}
     .menu-toggle span:nth-child(1){top:0;}
@@ -118,10 +124,9 @@
     .menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
 
     main{padding:24px 20px 80px;}
-    .row,.expo-row,.bio-row{grid-template-columns:1fr;gap:12px;}
+    .row,.expo-row{grid-template-columns:1fr;gap:12px;}
     .row .photos{gap:24px;}
     .thumb img{max-width:100%;}
-    .bio-row .ph-bio{width:100%;height:220px;}
     .expo-row .ph-small{width:100%;height:180px;}
     .contact-cols{grid-template-columns:1fr;gap:28px;}
     .idx{left:0;bottom:-14px;writing-mode:horizontal-tb;transform:none;}
@@ -132,15 +137,21 @@
 
 <div class="layout">
   <aside class="sidebar">
-    <a class="brand" href="#" id="brand" onclick="closeMobileMenu()">Cargando…</a>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <div class="sidebar-top">
+      <button class="brand" id="brand" onclick="goHome()">Cargando…</button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
     <nav id="navlinks">
-      <a href="#trabajo-personal">Trabajo personal.</a>
-      <a href="#comisiones">Comisiones.</a>
-      <a href="#exposiciones">Exposiciones.</a>
-      <a href="#biografia">Biografía.</a>
-      <a href="#contacto">Contacto.</a>
+      <button data-target="trabajo-personal">Trabajo personal.</button>
+      <button data-target="comisiones">Comisiones.</button>
+      <button data-target="exposiciones">Exposiciones.</button>
+      <button data-target="contacto">Contacto.</button>
     </nav>
+    <div class="bio">
+      <div class="ph-bio" id="about-photo"></div>
+      <p id="about-text"></p>
+      <div class="sign" id="about-sign"></div>
+    </div>
     <div class="meta">
       <div id="meta-location"></div>
       <div id="meta-availability"></div>
@@ -148,45 +159,46 @@
   </aside>
 
   <main>
-    <div class="intro">
-      <p id="hero-subtitle"></p>
-    </div>
-
-    <div class="section-title">Trabajo personal</div>
-    <div id="rows-personal"></div>
-
-    <div class="section-title" id="comisiones">Comisiones</div>
-    <div id="rows-comisiones"></div>
-
-    <div class="section-title" id="exposiciones">Exposiciones</div>
-    <div id="expo-list"></div>
-
-    <div class="section-title" id="biografia">Biografía</div>
-    <div class="bio-row">
-      <div class="ph-bio" id="about-photo"></div>
-      <div class="text">
-        <p id="about-text"></p>
-        <div class="sign" id="about-sign"></div>
+    <div id="home">
+      <div class="intro">
+        <p id="hero-subtitle"></p>
       </div>
     </div>
 
-    <div class="section-title" id="contacto">Contacto</div>
-    <div class="contact-cols">
-      <div>
-        <p>Respondo en 1–2 días. Cuéntame qué tienes en mente y buscamos fecha.</p>
-        <div class="contact-links">
-          <a id="link-email" href="#"><span>Email</span><span id="text-email"></span></a>
-          <a id="link-instagram" href="#"><span>Instagram</span><span id="text-instagram"></span></a>
-          <a href="#"><span>Ubicación</span><span id="text-location2"></span></a>
+    <section class="view" id="trabajo-personal">
+      <div class="view-head"><h2>Trabajo personal</h2><button class="back" onclick="goHome()">Volver</button></div>
+      <div id="rows-personal"></div>
+    </section>
+
+    <section class="view" id="comisiones">
+      <div class="view-head"><h2>Comisiones</h2><button class="back" onclick="goHome()">Volver</button></div>
+      <div id="rows-comisiones"></div>
+    </section>
+
+    <section class="view" id="exposiciones">
+      <div class="view-head"><h2>Exposiciones</h2><button class="back" onclick="goHome()">Volver</button></div>
+      <div id="expo-list"></div>
+    </section>
+
+    <section class="view" id="contacto">
+      <div class="view-head"><h2>Contacto</h2><button class="back" onclick="goHome()">Volver</button></div>
+      <div class="contact-cols">
+        <div>
+          <p>Respondo en 1–2 días. Cuéntame qué tienes en mente y buscamos fecha.</p>
+          <div class="contact-links">
+            <a id="link-email" href="#"><span>Email</span><span id="text-email"></span></a>
+            <a id="link-instagram" href="#"><span>Instagram</span><span id="text-instagram"></span></a>
+            <a href="#"><span>Ubicación</span><span id="text-location2"></span></a>
+          </div>
         </div>
+        <form onsubmit="event.preventDefault();alert('Formulario de ejemplo — conéctalo a tu email o a un servicio como Formspree.');">
+          <div><label>Nombre</label><input type="text" required></div>
+          <div><label>Email</label><input type="email" required></div>
+          <div><label>Mensaje</label><textarea rows="4" required></textarea></div>
+          <button type="submit">Enviar</button>
+        </form>
       </div>
-      <form onsubmit="event.preventDefault();alert('Formulario de ejemplo — conéctalo a tu email o a un servicio como Formspree.');">
-        <div><label>Nombre</label><input type="text" required></div>
-        <div><label>Email</label><input type="email" required></div>
-        <div><label>Mensaje</label><textarea rows="4" required></textarea></div>
-        <button type="submit">Enviar</button>
-      </form>
-    </div>
+    </section>
   </main>
 
   <footer>
@@ -203,13 +215,41 @@ let globalIndex = 0;
 function closeMobileMenu(){
   document.getElementById('navlinks').classList.remove('open');
   document.getElementById('menu-toggle').classList.remove('open');
+  document.querySelector('.bio').classList.remove('open');
+  document.querySelector('.meta').classList.remove('open');
 }
 
 document.getElementById('menu-toggle').addEventListener('click', () => {
   document.getElementById('navlinks').classList.toggle('open');
   document.getElementById('menu-toggle').classList.toggle('open');
 });
-document.querySelectorAll('#navlinks a').forEach(a => a.addEventListener('click', closeMobileMenu));
+
+function goHome(){
+  document.querySelectorAll('.view').forEach(s => s.classList.remove('open'));
+  document.getElementById('home').classList.remove('hidden');
+  document.querySelectorAll('.sidebar nav button').forEach(b => b.classList.remove('active'));
+  closeMobileMenu();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function openSection(name){
+  const alreadyOpen = document.getElementById(name).classList.contains('open');
+  document.querySelectorAll('.view').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.sidebar nav button').forEach(b => b.classList.remove('active'));
+  closeMobileMenu();
+  if(alreadyOpen){
+    goHome();
+    return;
+  }
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById(name).classList.add('open');
+  document.querySelector(`.sidebar nav button[data-target="${name}"]`).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('.sidebar nav button[data-target]').forEach(btn => {
+  btn.addEventListener('click', () => openSection(btn.dataset.target));
+});
 
 async function loadJSON(path){
   const res = await fetch(path + '?v=' + Date.now());
@@ -252,28 +292,6 @@ document.getElementById('lightbox').addEventListener('click', () => {
   document.getElementById('lightbox').classList.remove('open');
 });
 
-/* Resalta en el men\u00fa la secci\u00f3n visible al hacer scroll */
-function setupScrollSpy(){
-  const ids = ['trabajo-personal','comisiones','exposiciones','biografia','contacto'];
-  const links = {};
-  document.querySelectorAll('#navlinks a').forEach(a => {
-    links[a.getAttribute('href').slice(1)] = a;
-  });
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){
-        Object.values(links).forEach(l => l.classList.remove('active'));
-        const link = links[entry.target.id];
-        if(link) link.classList.add('active');
-      }
-    });
-  }, {rootMargin:'-20% 0px -70% 0px'});
-  ids.forEach(id => {
-    const el = document.getElementById(id);
-    if(el) observer.observe(el);
-  });
-}
-
 async function init(){
   try{
     const settings = await loadJSON('/content/settings.json');
@@ -311,8 +329,6 @@ async function init(){
     const expos = await loadJSON('/content/exposiciones.json');
     document.getElementById('expo-list').innerHTML = (expos.items || []).map(expoHTML).join('');
   }catch(e){ console.error(e); }
-
-  setupScrollSpy();
 }
 init();
 </script>
