@@ -48,10 +48,8 @@
   .view{display:none;}
   .view.open{display:block;}
 
-  #home{display:block;}
+  #home{display:block;min-height:40px;}
   #home.hidden{display:none;}
-  .intro{max-width:60ch;}
-  .intro p{color:var(--ink-soft);line-height:1.7;font-size:13px;}
 
   .view-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px;}
   .view-head h2{font-size:15px;font-weight:400;text-transform:uppercase;letter-spacing:0.04em;}
@@ -103,25 +101,10 @@
   @media(max-width:860px){
     .layout{grid-template-columns:1fr;}
     .sidebar{
-      position:sticky;top:0;height:auto;z-index:50;
-      display:block;padding:16px 20px;background:var(--paper);border-bottom:1px solid var(--line);
+      position:static;height:auto;
+      padding:24px 20px;border-bottom:1px solid var(--line);
     }
-    .sidebar-top{display:flex;align-items:center;justify-content:space-between;}
-    .sidebar nav{
-      display:none;flex-direction:column;gap:16px;
-      padding:16px 0 8px;
-    }
-    .sidebar nav.open{display:flex;}
-    .sidebar .bio, .sidebar .meta{display:none;}
-    .sidebar .bio.open, .sidebar .meta.open{display:block;}
-    .menu-toggle{display:block;width:22px;height:16px;position:relative;}
-    .menu-toggle span{position:absolute;left:0;right:0;height:2px;background:var(--ink);transition:transform .2s,opacity .2s;}
-    .menu-toggle span:nth-child(1){top:0;}
-    .menu-toggle span:nth-child(2){top:7px;}
-    .menu-toggle span:nth-child(3){top:14px;}
-    .menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-    .menu-toggle.open span:nth-child(2){opacity:0;}
-    .menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .sidebar-top{display:block;}
 
     main{padding:24px 20px 80px;}
     .row,.expo-row{grid-template-columns:1fr;gap:12px;}
@@ -139,7 +122,6 @@
   <aside class="sidebar">
     <div class="sidebar-top">
       <button class="brand" id="brand" onclick="goHome()">Cargando…</button>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
     </div>
     <nav id="navlinks">
       <button data-target="trabajo-personal">Trabajo personal.</button>
@@ -159,11 +141,7 @@
   </aside>
 
   <main>
-    <div id="home">
-      <div class="intro">
-        <p id="hero-subtitle"></p>
-      </div>
-    </div>
+    <div id="home"></div>
 
     <section class="view" id="trabajo-personal">
       <div class="view-head"><h2>Trabajo personal</h2><button class="back" onclick="goHome()">Volver</button></div>
@@ -297,7 +275,6 @@ async function init(){
     const settings = await loadJSON('/content/settings.json');
     document.getElementById('brand').textContent = settings.name || '';
     document.getElementById('footer-name').textContent = '© 2026 ' + (settings.name || '');
-    document.getElementById('hero-subtitle').textContent = settings.hero_subtitle || '';
     document.getElementById('meta-location').textContent = settings.location || '';
     document.getElementById('meta-availability').textContent = settings.availability || '';
     document.getElementById('text-email').textContent = settings.email || '';
