@@ -1,24 +1,47 @@
 {
   "items": [
     {
-      "image": "/img/uploads/_mg_4312.jpg",
-      "caption": "Editorial de moda",
-      "size": "normal"
+      "size": "normal",
+      "image": "/img/uploads/sin-títulcco-2.jpg",
+      "caption": "Aprender a ocupar"
     },
     {
-      "image": "/img/uploads/_mg_4229.jpg",
-      "caption": "Encargo para revista",
-      "size": "normal"
+      "size": "normal",
+      "image": "/img/uploads/aao_039.jpg",
+      "caption": "Aprender a ocupar"
     },
     {
+      "size": "normal",
+      "image": "/img/uploads/aao_06.jpg",
+      "caption": "Aprender a ocupar"
+    },
+    {
+      "size": "normal",
+      "image": "/img/uploads/cruzydelicia_catalina_05.jpg",
+      "caption": "cruz y delicia editorial para VEIN MAGAZINE"
+    },
+    {
+      "size": "normal",
+      "image": "/img/uploads/sin-título-3_01.jpg",
+      "caption": "cruz y delicia editorial para VEIN MAGAZINE"
+    },
+    {
+      "size": "normal",
       "image": "/img/uploads/15082026-_mg_4439.jpg",
-      "caption": "Encargo para revista",
-      "size": "normal"
+      "caption": "ABRENTE editorial"
     },
     {
-      "image": "/img/uploads/_mg_4069.jpg",
-      "caption": "Encargo privado",
-      "size": "normal"
+      "size": "normal",
+      "image": "/img/uploads/abrente.catalinaalonso.26.jpg"
+    },
+    {
+      "size": "normal",
+      "image": "/img/uploads/instagram-post-3.png",
+      "caption": "Outandout magazine"
+    },
+    {
+      "size": "normal",
+      "image": "/img/uploads/instagram-post-4.png"
     }
   ]
 }
